@@ -3,19 +3,25 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  
+  /* Corporate Colors - Centralized color variables for the entire application */
+  --color-leaf-green: #73CC4A;    /* Fresh, nature, healthy food */
+  --color-water-cyan: #4ECDC4;    /* Technology, cleanliness, API connection */
+  --color-dark-gray: #333333;     /* Modern neutral text color for light theme */
+  --color-light-gray: #CCCCCC;    /* Light gray for subtitles in dark theme */
+  
+  /* Application Color Roles */
+  --color-primary: var(--color-water-cyan);      /* For titles and buttons */
+  --color-secondary: var(--color-dark-gray);     /* For subtitles - changes with theme */
+  --color-accent: var(--color-leaf-green);       /* For highlights and details */
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+    /* Override secondary color for better contrast in dark theme */
+    --color-secondary: var(--color-light-gray);
   }
 }
 
@@ -23,4 +29,41 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Custom utility classes for consistent styling */
+.text-primary {
+  color: var(--color-primary);
+}
+
+.text-secondary {
+  color: var(--color-secondary);
+}
+
+.text-accent {
+  color: var(--color-accent);
+}
+
+.bg-primary {
+  background-color: var(--color-primary);
+}
+
+.bg-accent {
+  background-color: var(--color-accent);
+}
+
+.border-primary {
+  border-color: var(--color-primary);
+}
+
+.hover\:bg-primary:hover {
+  background-color: var(--color-primary);
+}
+
+.hover\:bg-accent:hover {
+  background-color: var(--color-accent);
+}
+
+.focus\:ring-primary:focus {
+  --tw-ring-color: var(--color-primary);
 }
